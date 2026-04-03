@@ -1,0 +1,333 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap');
+
+:root {
+  --primary-color: #00df81; /* Bright mint green from NEXUS logo */
+  --primary-hover: #00c06d;
+  --bg-color: #0f1218; /* Very dark navy/slate background */
+  --card-bg: rgba(20, 25, 33, 0.75);
+  --text-main: #ffffff;
+  --text-muted: #8b949e;
+  --border-color: rgba(0, 223, 129, 0.15);
+  --input-bg: rgba(15, 18, 24, 0.8);
+  --input-focus: rgba(0, 223, 129, 0.25);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  min-height: 100vh;
+  overflow: hidden;
+  margin: 0;
+}
+
+.login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+  padding: 1.5rem;
+}
+
+/* Glassmorphism Card */
+.login-card {
+  width: 100%;
+  max-width: 440px;
+  background: var(--card-bg);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid var(--border-color);
+  border-radius: 24px;
+  padding: 3rem 2.5rem;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8), 0 0 20px rgba(0, 223, 129, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  position: relative;
+  z-index: 10;
+  animation: slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  opacity: 0;
+  transform: translateY(40px);
+}
+
+@keyframes slideUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.login-header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.login-header h2 {
+  font-size: 2.2rem;
+  font-weight: 800; /* Bolder font weight like the logo */
+  margin-bottom: 0.5rem;
+  background: linear-gradient(135deg, #ffffff 0%, #00df81 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: -0.025em;
+}
+
+.login-header p {
+  color: var(--text-muted);
+  font-size: 1rem;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.input-group label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-main);
+  margin-left: 0.25rem;
+}
+
+.input-group input {
+  background: var(--input-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  padding: 1rem 1.25rem;
+  color: var(--text-main);
+  font-size: 1rem;
+  font-family: inherit;
+  transition: all 0.3s ease;
+  outline: none;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.input-group input:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px var(--input-focus), inset 0 2px 4px rgba(0, 0, 0, 0.2);
+  background: rgba(15, 18, 24, 0.95);
+}
+
+.input-group input::placeholder {
+  color: #4b5563;
+}
+
+.login-options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.875rem;
+  margin-top: -0.25rem;
+}
+
+.remember-me {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  color: var(--text-muted);
+  user-select: none;
+}
+
+.remember-me input {
+  accent-color: var(--primary-color);
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.forgot-password {
+  color: var(--primary-color);
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.forgot-password:hover {
+  color: var(--primary-hover);
+  text-shadow: 0 0 8px rgba(0, 223, 129, 0.4);
+}
+
+.login-button {
+  background: linear-gradient(135deg, #00c06d, #00df81);
+  color: #000000;
+  border: none;
+  border-radius: 14px;
+  padding: 1rem;
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  font-family: inherit;
+  margin-top: 0.5rem;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 223, 129, 0.2);
+}
+
+.login-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.2), rgba(255,255,255,0));
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.login-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px -5px rgba(0, 223, 129, 0.4), 0 0 10px rgba(0, 223, 129, 0.2);
+}
+
+.login-button:hover::before {
+  opacity: 1;
+}
+
+.login-button:active {
+  transform: translateY(1px);
+  box-shadow: 0 4px 10px rgba(0, 223, 129, 0.2);
+}
+
+.login-footer {
+  margin-top: 2.5rem;
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.login-footer a {
+  color: var(--primary-color);
+  text-decoration: none;
+  font-weight: 700;
+  margin-left: 0.25rem;
+  transition: all 0.2s ease;
+}
+
+.login-footer a:hover {
+  color: var(--primary-hover);
+  text-shadow: 0 0 8px rgba(0, 223, 129, 0.4);
+}
+
+/* Background animated shapes */
+.bg-shape {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+  z-index: 1;
+}
+
+.shape-1 {
+  width: 500px;
+  height: 500px;
+  background: rgba(0, 223, 129, 0.15); /* Mint */
+  top: -150px;
+  left: -150px;
+  animation: float1 12s ease-in-out infinite alternate;
+}
+
+.shape-2 {
+  width: 600px;
+  height: 600px;
+  background: rgba(14, 165, 233, 0.1); /* Sky blue contrast */
+  bottom: -200px;
+  right: -150px;
+  animation: float2 15s ease-in-out infinite alternate;
+}
+
+.shape-3 {
+  width: 400px;
+  height: 400px;
+  background: rgba(16, 185, 129, 0.12); /* Emerald */
+  top: 40%;
+  left: 20%;
+  animation: float3 10s ease-in-out infinite alternate;
+  opacity: 0.8;
+}
+
+@keyframes float1 {
+  0% { transform: translate(0, 0) scale(1) rotate(0deg); }
+  100% { transform: translate(100px, 50px) scale(1.1) rotate(20deg); }
+}
+
+@keyframes float2 {
+  0% { transform: translate(0, 0) scale(1) rotate(0deg); }
+  100% { transform: translate(-80px, -80px) scale(1.15) rotate(-15deg); }
+}
+
+@keyframes float3 {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(120px, -60px) scale(1.2); }
+}
+
+/* Responsive adjustments */
+@media (max-width: 480px) {
+  .login-card {
+    padding: 2rem 1.5rem;
+    border-radius: 20px;
+  }
+  
+  .login-header h2 {
+    font-size: 1.8rem;
+  }
+}
+
+/* Print CSS for Export PDF in Reports */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  * { color: #000 !important; }
+  
+  /* Hide specific UI elements */
+  .manager-sidebar, .admin-sidebar,
+  .manager-header, .admin-header,
+  .nav-btn, .btn-primary, .btn-secondary,
+  .module-header button, .chart-filter,
+  .admin-bottom-nav, .manager-bottom-nav {
+    display: none !important;
+  }
+
+  /* Expand main areas */
+  .manager-main, .admin-main, .manager-content, .admin-content {
+    flex: 1 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: none !important;
+    overflow: visible !important;
+  }
+
+  /* Style cards for printable look */
+  .dashboard-card, .metric-card, .admin-module, .module-container {
+    background: #ffffff !important;
+    border: 1px solid #dddddd !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+    margin-bottom: 2rem;
+  }
+  
+  /* Ensure backgrounds render for charts/progress bars */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Invert chart SVG stroke for white background */
+  .chart-card svg { filter: invert(1) hue-rotate(180deg); }
+}
